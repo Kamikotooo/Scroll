@@ -1,0 +1,55 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+.progressbar {
+    position: fixed;       
+    top: 0;              
+    left: 0;               
+    height: 5px;           
+    width: 100%;            
+    background-color: red;  
+    transform-origin: left center; 
+    transform: scaleX(0);   
+    
+    /* 8-11.*/
+    animation: progressbar 1s linear;
+    animation-timeline: scroll(root block); 
+}
+
+
+@keyframes progressbar {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1); 
+    }
+}
+
+
+main {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
