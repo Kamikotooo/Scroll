@@ -1,0 +1,139 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 3000px;
+    background-color: #f5f5f5;
+}
+
+
+.header {
+    background-color: #4ecdc4;
+    color: white;
+    padding: 40px 20px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    font-size: 3rem;
+    text-align: center;
+}
+
+.main-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+
+.box-1 {
+    background-color: #4ecdc4;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    
+    animation: appearance ease-in-out;
+    animation-timeline: view();
+    animation-range: entry 50% exit 0%;
+}
+
+@keyframes appearance {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.list {
+    list-style: none;
+    counter-reset: item-counter;
+    margin-bottom: 60px;
+}
+
+.list-item {
+    padding: 20px 20px 20px 60px;
+    margin-bottom: 15px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    font-size: 1.2rem;
+    
+    counter-increment: item-counter;
+    
+    animation: listItemAppearance ease-in-out;
+    animation-timeline: view();
+    animation-range: entry 100% contain 50%;
+}
+
+.list-item::before {
+    content: counter(item-counter);
+    position: absolute;
+    left: 20px;
+    font-weight: bold;
+    color: #4ecdc4;
+}
+
+@keyframes listItemAppearance {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+
+
+
+.box-2 {
+    background-color: #ff6b9d;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    
+ 
+    animation: bounceInRight ease-out;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+
+/* Ключевые кадры bounceInRight */
+@keyframes bounceInRight {
+    from {
+        /* смещение вправо на 400%, прозрачность 0 */
+        transform: translateX(400%);
+        opacity: 0;
+    }
+    to {
+        /* смещение вправо на 0, прозрачность 1 */
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
